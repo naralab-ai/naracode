@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>นรา Code — ผู้ช่วยเขียนโค้ด AI ภาษาไทย</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐘</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Questrial&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --color-bg: #fcfaf8; --color-ink: #26251e; --color-ink-soft: #504f49;
+        --color-border: #979696; --color-chip-bg: #f3f0ef;
+        --font-sans: "Noto Sans Thai", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+        --font-mincho: "Noto Serif Thai", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+        --font-display: "Questrial", "Century Gothic", "Avenir Next", "Noto Sans Thai", sans-serif;
+        --font-misans: "Noto Sans Thai", "PingFang SC", -apple-system, "Microsoft YaHei", sans-serif;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; background: var(--color-bg); color: var(--color-ink);
+        font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      }
+      a { color: inherit; text-decoration: none; cursor: pointer; }
+      img { max-width: 100%; height: auto; display: block; }
+
+      /* ─── Hero ─── */
+      .hero { position: relative; height: 592px; overflow: hidden; isolation: isolate; }
+      .hero__bg {
+        position: absolute; inset: 0; background-image: url("assets/飞天4.png");
+        background-size: 1440px 592px; background-position: bottom center;
+        background-repeat: no-repeat; z-index: 0;
+      }
+      .hero__mask { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: block; }
+      .hero__logo-link {
+        position: absolute; top: 23px; left: 32px; z-index: 3;
+        font-family: var(--font-display); font-size: 20px; font-weight: 700;
+        color: var(--color-ink); letter-spacing: 0.5px;
+      }
+      .hero__divider { position: absolute; top: 65px; left: 0; right: 0; height: 1px; background: #f3f0ef; z-index: 3; }
+      .hero__bar {
+        position: absolute; top: 24px; right: 25px; z-index: 4;
+        display: inline-flex; align-items: center; gap: 8px;
+      }
+      .hero__nav { display: inline-flex; align-items: center; gap: 0; font-family: "Noto Sans Thai", sans-serif; }
+      .hero__nav-link {
+        position: relative; display: inline-flex; align-items: center; gap: 6px;
+        margin: 0 6px; padding: 8px 12px; background: transparent; border: none;
+        color: #000; font-size: 15px; font-weight: 500; line-height: 1;
+        cursor: pointer; white-space: nowrap;
+      }
+      .hero__nav-link::after {
+        content: ""; position: absolute; left: 4px; right: 4px; bottom: 0;
+        height: 2.5px; background: #000;
+        transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+      }
+      .hero__nav-link:hover::after { transform: scaleX(1); }
+
+      .hero__content {
+        position: relative; z-index: 2;
+        max-width: 809px; margin: 0 auto; padding-top: 160px;
+        display: flex; flex-direction: column; align-items: center; gap: 40px;
+      }
+      .hero__heading { display: flex; flex-direction: column; align-items: center; gap: 30px; text-align: center; width: 100%; }
+      .hero__title { margin: 0; font-family: var(--font-display); font-size: 50px; font-weight: 400; letter-spacing: 0.4px; }
+      .hero__subtitle {
+        margin: 0; font-family: var(--font-mincho); font-size: 22px; font-weight: 500;
+        letter-spacing: 0.4px; line-height: 1.5; white-space: nowrap;
+        max-width: min(940px, 94vw);
+      }
+      .hero__subtitle .char { display: none; }
+      .hero__subtitle .char.is-typed { display: inline; }
+      .hero__subtitle .type-caret {
+        display: inline-block; width: 2px; height: 1.05em; margin-left: 2px;
+        background: currentColor; vertical-align: -0.18em;
+        animation: sub-caret 0.75s step-end infinite;
+      }
+      .hero__subtitle.is-done .type-caret { animation: none; opacity: 0; }
+      @keyframes sub-caret { 50% { opacity: 0; } }
+
+      .terminal {
+        display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        width: 491px; max-width: 100%; height: 55px; padding: 0 20px;
+        background: var(--color-chip-bg); border-radius: 10px;
+        font-family: var(--font-misans); font-size: 15px; letter-spacing: 0.4px;
+        transition: background-color 280ms ease;
+      }
+      .hero:hover .terminal { background-color: #ffffff; }
+      @media (hover: none) { .hero:hover .terminal { background-color: var(--color-chip-bg); } }
+      .terminal__prompt { color: rgba(39,39,42,0.45); }
+      .terminal__cmd { color: #27272a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+      .terminal__copy {
+        position: relative; flex-shrink: 0; width: 22px; height: 22px;
+        padding: 0; background: transparent; border: none; cursor: pointer;
+        color: #27272a; display: inline-flex; align-items: center; justify-content: center;
+        transition: opacity 180ms ease;
+      }
+      .terminal__copy:hover { opacity: 0.7; }
+      .terminal__copy:focus-visible { outline: 2px solid #26251e; outline-offset: 2px; border-radius: 4px; }
+      .terminal__copy-icon { position: absolute; inset: 0; margin: auto; transition: opacity 200ms ease, transform 200ms cubic-bezier(0.34,1.56,0.64,1); }
+      .terminal__copy-icon--copy { width: 15px; height: 16.667px; opacity: 0.7; transform: scale(1); }
+      .terminal__copy-icon--check { width: 18px; height: 18px; color: #16a34a; opacity: 0; transform: scale(0.6); }
+      .terminal__copy.is-copied .terminal__copy-icon--copy { opacity: 0; transform: scale(0.5); }
+      .terminal__copy.is-copied .terminal__copy-icon--check { opacity: 1; transform: scale(1); }
+      .terminal__copy-tooltip {
+        position: absolute; bottom: calc(100% + 10px); left: 50%;
+        padding: 5px 10px; background: #26251e; color: #fafafa;
+        font-size: 11px; font-weight: 500; border-radius: 6px;
+        white-space: nowrap; pointer-events: none;
+        opacity: 0; transform: translate(-50%,6px);
+        transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22,1,0.36,1);
+      }
+      .terminal__copy-tooltip::after {
+        content: ""; position: absolute; top: 100%; left: 50%; margin-left: -4px;
+        border: 4px solid transparent; border-top-color: #26251e;
+      }
+      .terminal__copy.is-copied .terminal__copy-tooltip { opacity: 1; transform: translate(-50%,0); }
+
+      .ctas { display: flex; gap: 20px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        height: 40px; min-width: 130px; padding: 10px 41px; border-radius: 46px;
+        font-family: "Noto Sans Thai", sans-serif; font-size: 16px; font-weight: 500;
+        letter-spacing: 0.24px; cursor: pointer;
+        background: transparent; color: var(--color-ink);
+        border: 1px solid var(--color-border);
+        transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+        white-space: nowrap;
+      }
+      .btn:hover { background: var(--color-ink); color: #fafafa; border-color: var(--color-ink); transform: translateY(-1px); }
+      .btn--primary { background: var(--color-ink); color: #fafafa; border-color: var(--color-ink); }
+      .btn--primary:hover { background: #3a3933; border-color: #3a3933; }
+      .btn__arrow { width: 16px; height: 16px; flex-shrink: 0; opacity: 0; margin-left: -16px; transition: opacity 200ms ease, margin-left 200ms ease; }
+      .btn:hover .btn__arrow, .btn--primary .btn__arrow { opacity: 1; margin-left: 10px; }
+
+      /* ─── Features ─── */
+      .features { padding: 40px 0 60px; background: var(--color-bg); }
+      .features__title { margin: 0 0 35px; text-align: center; font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: 0.4px; }
+      .features__list { display: flex; flex-direction: column; gap: 43px; width: 1100px; max-width: calc(100% - 80px); margin: 0 auto; }
+      .card { position: relative; width: 100%; height: 360px; border-radius: 4px; overflow: hidden; }
+      .card__painting { position: absolute; overflow: hidden; }
+      .card__painting img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+      .card__text { position: absolute; display: flex; flex-direction: column; gap: 10px; width: 331px; }
+      .card__text h3 { margin: 0; font-family: var(--font-mincho); font-size: 22px; font-weight: 500; line-height: 1.447; }
+      .card__text h3 .char { display: none; white-space: pre; }
+      .card__text h3 .char.is-typed { display: inline-block; }
+      .card__text h3 .cursor { display: inline-block; width: 2px; height: 18px; background: currentColor; vertical-align: middle; margin-left: 3px; margin-bottom: 2px; opacity: 0; transition: opacity 180ms ease; }
+      .card__text h3.is-active .cursor { opacity: 1; }
+      .card__text h3.is-done .cursor { animation: cursor-blink 1s steps(2,end) infinite; }
+      @keyframes cursor-blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+      .card__text p { margin: 0; font-family: var(--font-misans); font-size: 16px; font-weight: 300; line-height: 1.447; color: var(--color-ink-soft); }
+
+      .card--1 { background: #efebe3; }
+      .card--1 .card__painting { left: 0; top: 0; width: 573px; height: 360px; }
+      .card--1 .card__text { left: 648px; top: 136px; }
+      .card--2 { background: #f6f1ea; }
+      .card--2 .card__text { left: 129px; top: 130px; }
+      .card--2 .card__painting { left: 527px; top: 0; width: 573px; height: 360px; }
+      .card--3 { background: #efe8e3; }
+      .card--3 .card__painting { left: 0; top: 0; width: 573px; height: 360px; }
+      .card--3 .card__text { left: 645px; top: 114px; }
+      .card--4 { background: #fbf2e9; }
+      .card--4 .card__text { left: 122px; top: 107px; }
+      .card--4 .card__painting { left: 527px; top: 0; width: 573px; height: 360px; }
+      .card--5 { background: #f5ede7; }
+      .card--5 .card__painting { left: 0; top: 0; width: 660px; height: 360px; }
+      .card--5 .card__text { left: 670px; top: 112px; }
+
+      /* ─── Footer ─── */
+      .footer { background: #f5f4ef; min-height: 290px; padding: 40px 100px; display: flex; align-items: center; justify-content: center; }
+      .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 6px; font-size: 12px; font-weight: 400; letter-spacing: 0.8px; color: #504f49; text-align: center; }
+      .footer__sep { color: #b1b1b1; user-select: none; }
+      .footer__link { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 0.5px; transition: color 200ms ease; }
+      .footer__link:hover { color: var(--color-ink); }
+
+      /* ─── Mobile ─── */
+      @media (max-width: 640px) {
+        .hero { height: 425px; }
+        .hero__logo-link { left: 16px; top: 25px; }
+        .hero__bar { display: none; }
+        .hero__content { padding-top: 120px; gap: 0; }
+        .hero__title { font-size: 32px; }
+        .hero__subtitle { font-size: 16px; white-space: normal; max-width: 94vw; }
+        .hero__heading { gap: 20px; }
+        .terminal { width: 100%; }
+        .ctas { flex-direction: column; width: 100%; }
+        .btn { width: 100%; }
+        .features__list { max-width: calc(100% - 32px); gap: 24px; }
+        .features__title { font-size: 22px; }
+        .card { height: auto; min-height: 320px; }
+        .card__painting { position: relative; left: 0 !important; top: 0 !important; width: 100% !important; height: 200px !important; }
+        .card__text { position: relative; left: 0 !important; top: 0 !important; width: 100%; padding: 20px; }
+        .footer { padding: 32px 20px; }
+        .footer__inner { flex-direction: column; gap: 4px; font-size: 11px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero" id="hero">
+      <div class="hero__bg"></div>
+      <canvas class="hero__mask" id="heroMask"></canvas>
+
+      <div class="hero__logo-link">🐘 นรา Code</div>
+      <div class="hero__divider"></div>
+
+      <div class="hero__bar">
+        <nav class="hero__nav">
+          <a class="hero__nav-link" href="./">หน้าแรก</a>
+          <a class="hero__nav-link" href="./start/">เอกสาร</a>
+          <a class="hero__nav-link" href="https://github.com/raaaaap/nara-code" target="_blank">GitHub</a>
+        </nav>
+      </div>
+
+      <div class="hero__content">
+        <div class="hero__heading">
+          <h1 class="hero__title">นรา Code</h1>
+          <p class="hero__subtitle" id="heroSub">
+            ผู้ช่วยเขียนโค้ด AI ภาษาไทย รองรับบริบทไม่จำกัด ช่วยให้คุณเข้าใจ สร้าง และทำงานร่วมกันได้อย่างมีประสิทธิภาพ
+          </p>
+        </div>
+
+        <div class="terminal" data-copy-text="npx nara-code">
+          <span class="terminal__prompt">$</span>
+          <span class="terminal__cmd">npx nara-code</span>
+          <button class="terminal__copy" aria-label="คัดลอก">
+            <svg class="terminal__copy-icon terminal__copy-icon--copy" viewBox="0 0 15 16.667" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="11" height="11" rx="2"/><path d="M12 3V2a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg>
+            <svg class="terminal__copy-icon terminal__copy-icon--check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            <span class="terminal__copy-tooltip">คัดลอกแล้ว!</span>
+          </button>
+        </div>
+
+        <div class="ctas">
+          <a class="btn btn--primary" href="https://github.com/raaaaap/nara-code" target="_blank">
+            <span>เริ่มต้นใช้งาน</span>
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3l5 5-5 5"/></svg>
+          </a>
+          <a class="btn" href="./start/">
+            <span>เอกสาร</span>
+            <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <section class="features">
+      <h2 class="features__title">ทำไมต้องนรา Code</h2>
+      <div class="features__list">
+
+        <article class="card card--1">
+          <div class="card__painting"><img src="assets/feature-top-model.png" alt="" loading="lazy"/></div>
+          <div class="card__text">
+            <h3>พร้อมใช้งานทันทีกับโมเดลที่ดีที่สุด</h3>
+            <p>ไม่ต้องสมัครสมาชิก ใช้งานได้ทันที พร้อมโมเดล multimodal ระดับเดียวกับ Claude Sonnet 4.6 — ฟรี!</p>
+          </div>
+        </article>
+
+        <article class="card card--2">
+          <div class="card__text">
+            <h3>โมเดลและ Agent ทำงานร่วมกัน</h3>
+            <p>โมเดลนราและ Agent ถูกปรับให้ทำงานร่วมกันอย่างมีประสิทธิภาพ งานเขียนโค้ดที่ซับซ้อนเสร็จในครั้งเดียว</p>
+          </div>
+          <div class="card__painting"><img src="assets/feature-agent.png" alt="" loading="lazy"/></div>
+        </article>
+
+        <article class="card card--3">
+          <div class="card__painting"><img src="assets/feature-context.png" alt="" loading="lazy"/></div>
+          <div class="card__text">
+            <h3>บริบทไม่จำกัด (Infinite Context)</h3>
+            <p>ความรู้สะสมโดยอัตโนมัติ พร้อมการบีบอัดแบบไม่สูญเสียข้อมูล หลายร้อยรอบการสนทนาก็ไม่สูญเสียข้อมูลสำคัญ</p>
+          </div>
+        </article>
+
+        <article class="card card--4">
+          <div class="card__text">
+            <h3>ระบบที่พัฒนาไปพร้อมกับคุณ</h3>
+            <p>เรียนรู้และปรับปรุงอย่างต่อเนื่องจากฟีดแบ็กของคุณ โมเดล เครื่องมือ และขั้นตอนการทำงานเติบโตไปพร้อมกับโปรเจกต์ของคุณ</p>
+          </div>
+          <div class="card__painting"><img src="assets/feature-evolution.png" alt="" loading="lazy"/></div>
+        </article>
+
+        <article class="card card--5">
+          <div class="card__painting"><img src="assets/feature-compose.png" alt="" loading="lazy"/></div>
+          <div class="card__text">
+            <h3>โหมด Compose</h3>
+            <p>ทีมพัฒนามืออาชีพในคนเดียว — ส่งมอบงานระดับอุตสาหกรรมจากไอเดียสู่ผลิตภัณฑ์</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <span>สร้างด้วย ❤️ เพื่อนักพัฒนาไทย</span>
+        <span class="footer__sep">|</span>
+        <a class="footer__link" href="https://github.com/raaaaap/nara-code" target="_blank">GitHub</a>
+        <span class="footer__sep">|</span>
+        <a class="footer__link" href="https://github.com/raaaaap/nara-code/blob/main/LICENSE" target="_blank">MIT License</a>
+      </div>
+    </footer>
+
+    <script>
+    (function(){
+      // ─── Canvas scratch card ───
+      var hero = document.getElementById("hero");
+      var canvas = document.getElementById("heroMask");
+      if (hero && canvas) {
+        var canHover = window.matchMedia("(hover: hover)").matches;
+        if (canHover) {
+          var ctx = canvas.getContext("2d");
+          if (ctx) {
+            var MASK = "252, 250, 248";
+            var R_START = 8, R_END = 128, R_VARY = 0.45;
+            var LIFETIME = 520, STAMP_STEP = 12, MAX_STAMPS = 160;
+            var DPR = Math.min(window.devicePixelRatio || 1, 2);
+            var w = 0, h = 0;
+            function resize() {
+              var rect = hero.getBoundingClientRect();
+              w = rect.width; h = rect.height;
+              canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR);
+              canvas.style.width = w + "px"; canvas.style.height = h + "px";
+              ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+              ctx.globalCompositeOperation = "source-over";
+              ctx.fillStyle = "rgb(" + MASK + ")"; ctx.fillRect(0, 0, w, h);
+            }
+            resize(); window.addEventListener("resize", resize);
+            var stamps = [], lastX = null, lastY = null;
+            function addStamp(x, y) {
+              if (stamps.length >= MAX_STAMPS) stamps.shift();
+              stamps.push({x:x, y:y, born:performance.now(), seed:Math.random()*Math.PI*2, rmax:R_END*(1-R_VARY+Math.random()*R_VARY)});
+            }
+            function stampAlong(x, y) {
+              if (lastX === null) { addStamp(x, y); }
+              else {
+                var dx = x - lastX, dy = y - lastY, dist = Math.hypot(dx, dy);
+                var steps = Math.max(1, Math.ceil(dist / STAMP_STEP));
+                for (var i = 1; i <= steps; i++) addStamp(lastX + dx*i/steps, lastY + dy*i/steps);
+              }
+              lastX = x; lastY = y;
+            }
+            function carveInk(x, y, r, alpha, seed) {
+              var g = ctx.createRadialGradient(x, y, r*0.25, x, y, r);
+              g.addColorStop(0, "rgba(0,0,0,"+(0.95*alpha)+")");
+              g.addColorStop(0.55, "rgba(0,0,0,"+(0.88*alpha)+")");
+              g.addColorStop(1, "rgba(0,0,0,0)");
+              ctx.fillStyle = g; ctx.beginPath();
+              for (var i = 0; i <= 32; i++) {
+                var a = i/32*Math.PI*2;
+                var wob = 0.78 + 0.14*Math.sin(a*3+seed) + 0.08*Math.sin(a*7+seed*2.1) + 0.05*Math.sin(a*13+seed*0.7);
+                var px = x + Math.cos(a)*r*wob, py = y + Math.sin(a)*r*wob;
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+              }
+              ctx.closePath(); ctx.fill();
+            }
+            var running = false;
+            function loop() {
+              var now = performance.now();
+              ctx.globalCompositeOperation = "source-over";
+              ctx.fillStyle = "rgb(" + MASK + ")"; ctx.fillRect(0, 0, w, h);
+              ctx.globalCompositeOperation = "destination-out";
+              for (var i = stamps.length - 1; i >= 0; i--) {
+                var t = (now - stamps[i].born) / LIFETIME;
+                if (t >= 1) { stamps.splice(i, 1); continue; }
+                var ease = 1 - Math.pow(1 - t, 3);
+                var r = R_START + (stamps[i].rmax - R_START) * ease;
+                carveInk(stamps[i].x, stamps[i].y, r, 1-t*t, stamps[i].seed);
+              }
+              if (stamps.length) requestAnimationFrame(loop); else running = false;
+            }
+            function start() { if (!running) { running = true; requestAnimationFrame(loop); } }
+            hero.addEventListener("mouseenter", function(e){
+              var rect = hero.getBoundingClientRect();
+              lastX = e.clientX - rect.left; lastY = e.clientY - rect.top;
+              stampAlong(lastX, lastY); start();
+            });
+            hero.addEventListener("mousemove", function(e){
+              var rect = hero.getBoundingClientRect();
+              stampAlong(e.clientX - rect.left, e.clientY - rect.top); start();
+            });
+            hero.addEventListener("mouseleave", function(){ lastX = null; lastY = null; });
+          }
+        }
+      }
+
+      // ─── Copy button ───
+      var copyBtn = document.querySelector(".terminal__copy");
+      var terminal = document.querySelector(".terminal");
+      if (copyBtn && terminal) {
+        var text = terminal.getAttribute("data-copy-text") || "";
+        var resetTimer = 0;
+        copyBtn.addEventListener("click", function() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.setAttribute("readonly","");
+            ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.left = "0";
+            document.body.appendChild(ta); ta.focus(); ta.select();
+            document.execCommand("copy"); ta.remove();
+          } catch(e) {}
+          if (navigator.clipboard && navigator.clipboard.writeText)
+            navigator.clipboard.writeText(text).catch(function(){});
+          copyBtn.classList.add("is-copied");
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function(){ copyBtn.classList.remove("is-copied"); }, 1500);
+        });
+      }
+
+      // ─── Card typewriter ───
+      var titles = document.querySelectorAll(".card__text h3");
+      if (titles.length && "IntersectionObserver" in window) {
+        titles.forEach(function(h3) {
+          var txt = h3.textContent;
+          h3.textContent = "";
+          for (var c of txt) {
+            var span = document.createElement("span"); span.className = "char"; span.textContent = c;
+            h3.appendChild(span);
+          }
+          var cursor = document.createElement("span");
+          cursor.className = "cursor"; cursor.setAttribute("aria-hidden","true");
+          h3.appendChild(cursor);
+        });
+        function animateType(h3) {
+          if (h3.dataset.typed === "1") return;
+          h3.dataset.typed = "1"; h3.classList.add("is-active");
+          var chars = h3.querySelectorAll(".char");
+          chars.forEach(function(c,i){ setTimeout(function(){ c.classList.add("is-typed"); }, i*130); });
+          setTimeout(function(){ h3.classList.add("is-done"); }, chars.length*130+120);
+        }
+        function snapShow(h3) {
+          if (h3.dataset.typed === "1") return;
+          h3.dataset.typed = "1"; h3.classList.add("is-active","is-done");
+          h3.querySelectorAll(".char").forEach(function(c){ c.classList.add("is-typed"); });
+        }
+        var obs = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if (e.isIntersecting) animateType(e.target); });
+        }, { threshold: 0.25 });
+        titles.forEach(function(h3){ obs.observe(h3); });
+        window.addEventListener("scroll", function(){
+          var cut = window.innerHeight * 0.5;
+          titles.forEach(function(h3){
+            if (h3.dataset.typed === "1") return;
+            if (h3.getBoundingClientRect().bottom < cut) snapShow(h3);
+          });
+        }, { passive: true });
+      }
+
+      // ─── Hero subtitle typewriter ───
+      var sub = document.querySelector(".hero__subtitle");
+      if (sub && !window.matchMedia("(max-width: 700px)").matches) {
+        var orig = sub.textContent.trim();
+        (function type() {
+          sub.style.whiteSpace = "nowrap";
+          sub.textContent = orig;
+          var fullW = sub.getBoundingClientRect().width;
+          if (fullW > 0) sub.style.width = Math.ceil(fullW) + "px";
+          sub.textContent = "";
+          sub.classList.add("is-typing");
+          var chars = [];
+          for (var ch of orig) {
+            var s = document.createElement("span"); s.className = "char"; s.textContent = ch;
+            sub.appendChild(s); chars.push(s);
+          }
+          var caret = document.createElement("span");
+          caret.className = "type-caret"; caret.setAttribute("aria-hidden","true");
+          sub.appendChild(caret);
+          chars.forEach(function(c,i){ setTimeout(function(){ c.classList.add("is-typed"); }, 350+i*55); });
+          setTimeout(function(){ sub.classList.add("is-done"); }, 350+chars.length*55+150);
+        })();
+      }
+    })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+import type { Command } from '../commands.js';
+import clipboardy from 'clipboardy';
+import { t } from '../utils/i18n.js';
+
+function copyToClipboard(text: string): boolean {
+  try {
+    clipboardy.writeSync(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export const copyCommand: Command = {
+  name: 'copy',
+  description: 'Copy last response to clipboard',
+  isEnabled: () => true,
+  call: async (args, context) => {
+    // Find the last assistant message
+    const messages = context.messages ?? [];
+    const lastAssistant = [...messages].reverse().find(m => m.role === 'assistant');
+
+    if (!lastAssistant) {
+      return context.language === 'zh-CN' ? '没有可复制的回复。' :
+             context.language === 'th' ?   'コピー可能な応答がありません。' : context.language === 'ja' ? 'コピー可能な応答がありません。' :
+             'No response to copy.';
+    }
+
+    const content = typeof lastAssistant.content === 'string'
+      ? lastAssistant.content
+      : JSON.stringify(lastAssistant.content);
+
+    if (!content || content.trim().length === 0) {
+      return context.language === 'zh-CN' ? '最后一条回复内容为空。' :
+             context.language === 'th' ?   '最後の応答内容が空です。' : context.language === 'ja' ? '最後の応答内容が空です。' :
+             'Last response is empty.';
+    }
+
+    const success = copyToClipboard(content);
+    if (success) {
+      const preview = content.length > 80 ? content.slice(0, 80) + '...' : content;
+      return context.language === 'zh-CN' ? `已复制到剪贴板：\n${preview}` :
+             context.language === 'ja' ? `クリップボードにコピーしました：\n${preview}` :
+             `Copied to clipboard:\n${preview}`;
+    }
+
+    return context.language === 'zh-CN' ? '复制失败。请确保系统支持剪贴板操作。' :
+           context.language === 'th' ?   'コピーに失敗しました。' : context.language === 'ja' ? 'コピーに失敗しました。' :
+           'Copy failed. Please ensure your system supports clipboard operations.';
+  },
+};
