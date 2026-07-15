@@ -40,3 +40,5 @@ export { costCommand } from './cost.js';
 export { rewindCommand, REWIND_PREFIX } from './rewind.js';
 export { shareCommand } from './share.js';
 export { onboardingCommand } from './onboarding.js';
+export { providersCommand } from './providers.js';
+export { docsCommand } from './docs.js';

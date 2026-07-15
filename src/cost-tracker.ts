@@ -18,19 +18,23 @@ export interface ModelPricing {
 
 /** Default pricing table (USD per 1 M tokens). */
 export const MODEL_PRICING: Record<string, ModelPricing> = {
-  'nara-v2.5-pro': {
+  'mimo-v2.5-pro': {
     tiers: [
       { threshold: 256_000, inputPricePer1M: 1.0, cacheInputPricePer1M: 0.2, outputPricePer1M: 3.0 },
       { threshold: 1_000_000, inputPricePer1M: 2.0, cacheInputPricePer1M: 0.4, outputPricePer1M: 6.0 },
     ],
   },
-  'nara-v2.5': {
+  'mimo-v2.5': {
     tiers: [
       { threshold: 256_000, inputPricePer1M: 0.4, cacheInputPricePer1M: 0.08, outputPricePer1M: 2.0 },
       { threshold: 1_000_000, inputPricePer1M: 0.8, cacheInputPricePer1M: 0.16, outputPricePer1M: 4.0 },
     ],
   },
   'gpt-4o': {
+  'o3': { tiers: [{ threshold: 1_000_000, inputPricePer1M: 10.0, cacheInputPricePer1M: 2.5, outputPricePer1M: 40.0 }] },
+  'o4-mini': { tiers: [{ threshold: 1_000_000, inputPricePer1M: 1.1, cacheInputPricePer1M: 0.55, outputPricePer1M: 4.4 }] },
+  'gpt-4.1': { tiers: [{ threshold: 1_000_000, inputPricePer1M: 2.0, cacheInputPricePer1M: 0.5, outputPricePer1M: 8.0 }] },
+  'gpt-4o-mini': { tiers: [{ threshold: 1_000_000, inputPricePer1M: 0.15, cacheInputPricePer1M: 0.075, outputPricePer1M: 0.6 }] },
     tiers: [
       { threshold: 1_000_000, inputPricePer1M: 2.5, cacheInputPricePer1M: 2.5, outputPricePer1M: 10.0 },
     ],

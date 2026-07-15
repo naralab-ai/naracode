@@ -23,7 +23,7 @@ export class NaraAdapter extends OpenAIAdapter {
   }
 
   supports(model: string): boolean {
-    return model.startsWith('mimo-');
+    return model.startsWith('nara-') || model.startsWith('mimo-');
   }
 
   getContextWindow(model: string): number {
